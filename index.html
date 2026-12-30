@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Вечный календарь</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#f5f2e9;background:radial-gradient(ellipse at 50% 40%,#20263d 0,transparent 71%),#10121f;font:16px system-ui,sans-serif;user-select:none;min-height:100svh;display:grid;align-content:center;justify-items:center;--gold:#ffda8c;--s:min(8.1vh,8.9vw,83px);--u:min(3.6vh,3.8vw,36px);padding:16px 0}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");opacity:.046;z-index:20}
+main{width:calc(10 * var(--s));text-align:center}
+header,nav,footer,button,.slot,#datebar{display:flex;align-items:center;justify-content:center}
+header{margin:0 -8px;gap:6px}
+h1{font:normal clamp(20px,3.2vh,30px) Georgia,serif;margin:0 auto 0 4px;letter-spacing:-.6px}
+button,input{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:none;min-width:42px;height:42px;border-radius:12px;gap:8px;position:relative;padding:0 10px;touch-action:manipulation}
+button:disabled{opacity:.33;cursor:default}
+button svg{width:21px;height:21px}
+@media(hover:hover){button:hover:enabled{background:#ffffff0d;color:white}}
+button:active{transform:scale(.97)}
+#datebar{margin:clamp(12px,2.6vh,36px) 0;color:var(--gold);gap:10px}
+#datebar:before,#datebar:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffda8c60)}
+#datebar:after{transform:rotate(180deg)}
+#date{font:normal clamp(24px,4.2vh,40px) Georgia,serif;letter-spacing:-.6px}
+#datebar span{font-size:20px}
+#board{position:relative;width:100%;height:calc(5 * var(--s));display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(5,1fr);touch-action:none;border-radius:10px;background:#10121e;box-shadow:0 0 0 5px #111421,0 0 0 10px #34394f,0 -1px 0 11px #55596b,0 3px 0 11px #222538,0 18px 30px #04051377}
+.cell{margin:1.5px;border-radius:12%;display:grid;place-items:center;background:linear-gradient(145deg,#30364d,#282e44);color:#e1e3ef;box-shadow:inset 0 1px #ffffff12;font:500 calc(.35 * var(--s)) Arial,sans-serif;font-variant-numeric:tabular-nums}
+.word{font:bold calc(.225 * var(--s)) Arial,sans-serif;letter-spacing:.035em;background:linear-gradient(145deg,#363c55,#30364e);color:#c3cae4}
+.target{color:#382815;background:linear-gradient(155deg,#ffe6a9,#f7c470);box-shadow:inset 0 1px #fff3cc, inset 0 -3px #bf8c45,0 0 18px #ffbd4329;font-weight:bold}
+nav{margin:clamp(21px,3.3vh,38px) -10px 1.4vh;gap:6px;color:#d4d7e8}
+nav button{font-size:14px}
+i{width:1px;height:20px;background:#ffffff25;margin:0 6px}
+#hint{color:var(--gold)}
+#tray{display:grid;grid-template-columns:repeat(5,1fr);row-gap:1.1vh;touch-action:none}
+.slot{height:calc(3.15 * var(--u));position:relative;border-radius:18px}
+.piece{position:relative;cursor:grab;filter:drop-shadow(0 4px 3px #06061180);touch-action:none;flex:none}
+.piece svg{overflow:visible;width:100%;height:100%;display:block}
+.on,.ghost,#moving{position:absolute}
+.selected{filter:drop-shadow(0 0 1px white) drop-shadow(0 0 6px #ffffff55)}
+.ghost{opacity:.5;pointer-events:none}
+#moving{position:fixed;pointer-events:none;opacity:.94;z-index:10;filter:drop-shadow(0 9px 10px #050619aa)}
+footer{color:#a7afc9;font-size:14px;margin-top:2vh;min-height:24px}
+dialog{background:#22273b;color:#f6f3eb;border:1px solid #444960;border-radius:22px;padding:24px;width:min(90%,375px);box-shadow:0 18px 60px #06081488;line-height:1.5}
+dialog::backdrop{background:#07091ab5;backdrop-filter:blur(5px)}
+h2{font:normal 28px Georgia,serif;margin:0 0 16px}
+dialog button{background:#343951;display:inline-flex;margin:5px}
+input{display:block;color-scheme:dark;background:#151829;border:1px solid #444960;border-radius:10px;padding:10px;margin:12px auto;width:100%}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#fce5b5;color:#241e1b;padding:12px 17px;border-radius:12px;z-index:30;width:max-content;max-width:90%;pointer-events:none}
+#msg:empty{display:none}
+@media(max-width:720px),(orientation:portrait){
+body{--s:min(92vw / 10,68px);--u:min(6.7vw,3.85svh,38px)}
+header{margin:0 -4px;gap:0}h1{font-size:clamp(19px,5.6vw,27px)}
+#datebar{margin:3.6svh 0;gap:0}#date{font-size:clamp(20px,5.9vw,32px);padding:0 3px}
+#datebar span{display:none}
+.cell{margin:1px;font-size:calc(.41 * var(--s))}.word{font-size:calc(.278 * var(--s));letter-spacing:0}
+#board{box-shadow:0 0 0 3px #111421,0 0 0 7px #373c52,0 -1px 0 8px #55596b,0 3px 0 8px #222538,0 15px 25px #07091488}
+nav{justify-content:space-around;gap:0;margin:3.3svh -6px 2svh}
+nav button{flex-direction:column;gap:4px;height:50px;font-size:12px;padding:0 3px}i{display:none}
+#tray{grid-template-columns:repeat(12,1fr);row-gap:1.4svh}
+.slot{grid-column:span 4;height:calc(3 * var(--u))}
+.slot:nth-child(n+7){grid-column:span 3}
+}
+.on{pointer-events:none}.on:not(.ghost) use{pointer-events:visiblePainted}main.won footer{visibility:hidden}#tray{position:relative}#victory{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--gold);font:32px Georgia,serif}#victory button{font:16px system-ui;background:#ffda8c;color:#272034;padding:0 20px}@media(min-width:721px) and (max-height:780px) and (orientation:landscape){body{--s:7.6vh;--u:3.3vh}#datebar{margin:12px 0 18px}nav{margin-top:20px}}
+</style>
+<main>
+<header><svg width="40" height="40" viewBox="0 0 40 40" fill="#ffda8c"><path d="M27 33A15 15 0 0 1 17 5a16 16 0 0 0 10 28" /><path d="M14 4C7 20 18 32 33 28A16 16 0 1 1 14 4"/><path d="M24 3Q25 12 33 13Q25 14 24 23Q23 14 15 13Q23 12 24 3M34 16L35 20L39 21L35 22L34 26L33 22L29 21L33 20"/></svg><h1>Вечный календарь</h1><button id="sound" aria-label="Звук"></button><button id="help" aria-label="Правила"></button></header>
+<div id="datebar"><span>✦</span><button id="prev" aria-label="Предыдущий день"></button><button id="date"></button><button id="next" aria-label="Следующий день"></button><span>✦</span></div>
+<div id="board"></div>
+<nav><button id="undo">Назад</button><button id="reset">Сбросить</button><i></i><button id="rotate">Повернуть</button><button id="mirror">Отразить</button><i></i><button id="hint">Подсказка</button></nav>
+<div id="tray"></div><footer></footer>
+<dialog></dialog><div id="msg" role="status"></div>
+</main><script src="solve.js"></script><script src="game.js"></script></html>
